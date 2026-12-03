@@ -2,29 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://deshart.it/</loc>
-        <lastmod>2026-09-06</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
     </url>
 
     <url>
-        <loc>https://deshart.it/portfolio.html</loc>
-        <lastmod>2026-09-06</lastmod>
+        <loc>https://deshart.it/portfolio</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
-        <loc>https://deshart.it/linkinbio.html</loc>
-        <lastmod>2026-08-20</lastmod>
+        <loc>https://deshart.it/linkinbio</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
 
     <url>
-        <loc>https://deshart.it/form.html</loc>
-        <lastmod>2026-09-06</lastmod>
+        <loc>https://deshart.it/form</loc>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://deshart.it/thesis/ciro-signore-dei-draghi/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
     </url>
 </urlset>
