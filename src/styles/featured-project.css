@@ -1,0 +1,30 @@
+/* ==========================================
+   FEATURED PROJECT
+========================================== */
+
+/* Featured project above the gallery: image beside text, stacked on small screens */
+.featured-project {
+  display: grid;
+  gap: var(--spacing-md);
+  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin-bottom: var(--spacing-xl);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.featured-project-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.featured-project-text {
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.featured-project-text h3 {
+  margin-top: 0;
+}

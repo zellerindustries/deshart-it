@@ -1,0 +1,397 @@
+/* ==========================================
+   CIRO, SIGNORE DEI DRAGHI (thesis page)
+   Values come from the tokens in styles/root.css.
+========================================== */
+
+/* ---------- Shared building blocks ---------- */
+
+/* Centred content column; the global `section:not(.hero)` rule adds margin and inline padding */
+.ciro-wrap {
+  max-width: var(--max-width);
+}
+
+/* Small label above a section heading */
+.ciro-eyebrow {
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* Decorative Greek-key divider, drawn in the accent colour */
+.ciro-meander {
+  max-width: var(--max-width);
+  margin: var(--spacing-lg) auto 0;
+  padding-inline: var(--spacing-inline);
+  color: var(--color-accent);
+}
+
+.ciro-meander svg {
+  display: block;
+}
+
+/* ---------- Hero ---------- */
+
+/* Image fills the section; text sits at the bottom on top of a dark scrim */
+section.ciro-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 75svh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ciro-hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-position: center 35%;
+}
+
+/* Keeps hero text above 4.5:1 whatever the part of the picture behind it */
+.ciro-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-bg) 92%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg) 80%, transparent) 60%,
+    transparent 100%
+  );
+}
+
+.ciro-hero-text {
+  position: relative;
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: var(--spacing-xxl) var(--spacing-inline) var(--spacing-xl);
+}
+
+.ciro-hero-text .ciro-eyebrow {
+  text-align: start;
+  color: var(--color-text);
+}
+
+.ciro-hero-text h1 {
+  font-size: var(--font-size-xxl);
+  text-wrap: balance;
+}
+
+.ciro-lead {
+  max-width: 40rem;
+  margin-bottom: 0;
+  font-size: var(--font-size-base);
+  text-wrap: pretty;
+}
+
+/* ---------- Story and quote ---------- */
+
+.ciro-story {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--spacing-xl);
+  align-items: start;
+}
+
+.ciro-story-text p {
+  font-size: var(--font-size-base);
+}
+
+.ciro-quote {
+  padding: var(--spacing-xl);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+}
+
+.ciro-quote-mark {
+  color: var(--color-accent);
+}
+
+.ciro-quote blockquote {
+  margin-top: var(--spacing-md);
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-heading);
+}
+
+/* ---------- Albo viewer ---------- */
+
+/* Without script every tavola is visible as a stacked list */
+.albo-stage {
+  display: grid;
+  gap: var(--spacing-xl);
+}
+
+.tavola {
+  scroll-margin-top: calc(var(--header-height) + var(--spacing-md));
+}
+
+.tavola img {
+  width: 100%;
+  aspect-ratio: 1638 / 1158;
+  object-fit: cover;
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.tavola figcaption {
+  margin-top: var(--spacing-md);
+}
+
+.tavola h3 {
+  margin-bottom: var(--spacing-xs);
+}
+
+.tavola figcaption p {
+  max-width: 48rem;
+  margin-bottom: 0;
+  color: var(--color-text-muted);
+}
+
+/* Beats the `display: flex` of .btn, which would otherwise override [hidden] */
+.albo-controls [hidden] {
+  display: none;
+}
+
+/* Controls and counter only make sense once the script is running */
+.albo:not(.js-albo) .albo-controls {
+  display: none;
+}
+
+/* With script: one tavola at a time, controls below the image */
+.js-albo .tavola:not(.is-active) {
+  display: none;
+}
+
+.js-albo .albo-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.js-albo .albo-counter {
+  margin: 0;
+  min-width: 8rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* Overrides the site-wide full-width .btn on phones; max() keeps the 44px touch target when the fluid root size shrinks */
+.albo-btn {
+  flex: none;
+  width: auto;
+  min-width: max(2.75rem, 44px);
+  min-height: max(2.75rem, 44px);
+  padding: var(--spacing-xs);
+  border-radius: var(--radius-pill);
+}
+
+.albo-btn svg {
+  flex: none;
+}
+
+/* Wide screens: arrows sit on either side of the image, counter under it */
+@media (min-width: 768px) {
+  .js-albo .albo-viewer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--spacing-md);
+  }
+
+  .js-albo .albo-stage {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .js-albo .albo-controls {
+    display: contents;
+  }
+
+  .js-albo #albo-prev {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .js-albo #albo-next {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .js-albo .albo-counter {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: var(--spacing-md);
+  }
+}
+
+/* Thumbnail strip, also a plain list of anchors without script */
+.albo-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+}
+
+.albo-thumbs a {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  transition: opacity var(--transition-fast);
+}
+
+.albo-thumbs img {
+  width: 100%;
+  aspect-ratio: 1638 / 1158;
+  object-fit: cover;
+}
+
+/* Active thumbnail: full opacity and an outline; the others are dimmed */
+.js-albo .albo-thumbs a:not([aria-current='true']) {
+  opacity: 0.7;
+}
+
+.js-albo .albo-thumbs a[aria-current='true'] {
+  opacity: 1;
+  outline: medium solid var(--color-accent);
+  outline-offset: var(--spacing-xs);
+}
+
+@media (hover: hover) {
+  .js-albo .albo-thumbs a:hover {
+    opacity: 1;
+  }
+}
+
+/* Gentle fade for the shown tavola; skipped for reduced motion */
+@keyframes tavola-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-albo .tavola.is-active {
+    animation: tavola-in var(--transition-base);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .albo-thumbs a {
+    transition: none;
+  }
+}
+
+/* ---------- Characters ---------- */
+
+.ciro-characters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--spacing-lg);
+  align-items: stretch;
+}
+
+.ciro-sketch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+  background: var(--color-text);
+  border-radius: var(--radius-lg);
+}
+
+.ciro-sketch img {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.ciro-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--spacing-md);
+}
+
+.ciro-cards li {
+  padding: var(--spacing-md);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+}
+
+.ciro-cards p {
+  margin-bottom: 0;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Link to the portfolio ---------- */
+
+.ciro-more {
+  display: flex;
+  justify-content: center;
+}
+
+.ciro-more .btn {
+  white-space: normal;
+  text-align: center;
+}
+
+/* ---------- Call to action ---------- */
+
+.ciro-cta {
+  position: relative;
+  display: flex;
+  min-height: 20rem;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.ciro-cta-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-position: center 30%;
+}
+
+.ciro-cta-text {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xl) var(--spacing-md);
+  text-align: center;
+  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+}
+
+.ciro-cta-text h2 {
+  margin-bottom: 0;
+}
+
+.ciro-cta-text p {
+  max-width: 32rem;
+}
+
+.ciro-cta-text .btn {
+  white-space: normal;
+  text-align: center;
+}
