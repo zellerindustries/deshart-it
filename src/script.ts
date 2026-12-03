@@ -1,3 +1,4 @@
+import { initAlboViewer } from './scripts/albo-viewer';
 import { initBackButton } from './scripts/back-button';
 import { initFlipCards } from './scripts/flip-cards';
 import { initForm } from './scripts/form';
@@ -11,6 +12,7 @@ import { initScrollAnimations } from './scripts/scroll-animations';
 initFlipCards();
 initHeader();
 initBackButton();
+initAlboViewer();
 
 /* ============================= */
 /* FORMS                         */

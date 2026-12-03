@@ -29,5 +29,8 @@
       "bundling": true,
       "minify": true
     }
+  },
+  "serve": {
+    "port": 4174
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "portfolio-desh",
+  "name": "deshart-it",
   "version": "0.1.0",
   "license": "ISC",
   "type": "commonjs",
@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "mz b --overwrite",
-    "start": "mz b --overwrite && npx serve dist/",
+    "start": "mz b --overwrite && mz serve dist/",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky || true",
@@ -20,7 +20,7 @@
     "lint:links": "npm run build && node scripts/lint-links.mjs"
   },
   "dependencies": {
-    "@minimaz/sitekit": "^0.2.0",
+    "@minimaz/sitekit": "^0.2.1",
     "bootstrap-icons": "^1.13.1"
   },
   "devDependencies": {
@@ -31,11 +31,7 @@
     "husky": "^9.1.7",
     "linkinator": "^8.1.0",
     "prettier": "^3.9.6",
-    "serve": "^14.2.6",
     "stylelint": "^17.15.0",
     "stylelint-config-standard": "^40.0.0"
-  },
-  "allowScripts": {
-    "@minimaz/sitekit@0.2.0": true
   }
 }
