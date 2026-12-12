@@ -8,21 +8,28 @@
     </url>
 
     <url>
-        <loc>https://deshart.it/portfolio</loc>
+        <loc>https://deshart.it/portfolio.html</loc>
         <lastmod>2026-12-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
-        <loc>https://deshart.it/linkinbio</loc>
+        <loc>https://deshart.it/commissioni.html</loc>
+        <lastmod>2026-12-11</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://deshart.it/linkinbio.html</loc>
         <lastmod>2026-12-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
 
     <url>
-        <loc>https://deshart.it/form</loc>
+        <loc>https://deshart.it/form.html</loc>
         <lastmod>2026-12-01</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>

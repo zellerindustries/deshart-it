@@ -26,6 +26,7 @@
   "devDependencies": {
     "@axe-core/cli": "^4.13.0",
     "@cspell/dict-it-it": "^3.1.6",
+    "chromedriver": "^159.0.0",
     "cspell": "^10.3.4",
     "htmlhint": "^1.9.2",
     "husky": "^9.1.7",
@@ -33,5 +34,11 @@
     "prettier": "^3.9.6",
     "stylelint": "^17.15.0",
     "stylelint-config-standard": "^40.0.0"
+  },
+  "overrides": {
+    "chromedriver": "$chromedriver"
+  },
+  "allowScripts": {
+    "chromedriver@159.0.0": true
   }
 }

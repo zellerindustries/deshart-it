@@ -52,7 +52,7 @@ textarea {
   background: var(--color-bg-alt);
   color: var(--color-text);
   font-family: var(--font-primary);
-  font-size: var(--font-size-sm);
+  font-size: max(1rem, var(--font-size-sm));
   line-height: var(--line-height-base);
 
   transition:
@@ -74,7 +74,6 @@ textarea:hover {
 
 input:focus-visible,
 textarea:focus-visible {
-  outline: none;
   background: var(--color-surface);
   border-color: var(--color-accent);
   box-shadow:
@@ -84,13 +83,13 @@ textarea:focus-visible {
 
 /* Invalid state */
 
-input:invalid,
-textarea:invalid {
+input:user-invalid,
+textarea:user-invalid {
   border-color: var(--color-accent-dark);
 }
 
-input:invalid:focus-visible,
-textarea:invalid:focus-visible {
+input:user-invalid:focus-visible,
+textarea:user-invalid:focus-visible {
   box-shadow:
     0 0 0 3px rgba(215, 38, 61, 0.25),
     var(--shadow-sm);
@@ -110,72 +109,6 @@ textarea:disabled {
 textarea {
   resize: vertical;
   min-height: 160px;
-}
-
-/* BUTTON */
-
-button[type='submit'] {
-  cursor: pointer;
-  font-family: var(--font-primary);
-  font-weight: var(--font-weight-bold);
-  font-size: var(--font-size-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-
-  padding: var(--spacing-md) var(--spacing-lg);
-
-  background: var(--color-accent);
-  color: var(--color-selection-text);
-
-  border: none;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-
-  transition:
-    background var(--transition-hover),
-    transform 0.15s ease,
-    box-shadow var(--transition-hover);
-}
-
-/* Hover */
-
-button[type='submit']:hover {
-  background: var(--color-accent-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-/* Active */
-
-button[type='submit']:active {
-  transform: translateY(0);
-  box-shadow: var(--shadow-sm);
-}
-
-/* Focus */
-
-button[type='submit']:focus-visible {
-  outline: none;
-  box-shadow:
-    0 0 0 3px rgba(215, 38, 61, 0.25),
-    var(--shadow-md);
-}
-
-/* Disabled */
-
-button[type='submit']:disabled {
-  background: var(--color-surface);
-  color: var(--color-text-muted);
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-/* Loading state (JS hook) */
-
-button[type='submit'].loading {
-  pointer-events: none;
-  opacity: 0.7;
 }
 
 /* STATUS MESSAGES */
@@ -226,10 +159,18 @@ button[type='submit'].loading {
   margin: -1px;
 }
 
+/* Shown only after the user has interacted with the field or tried to submit */
+
 .input-error {
+  display: none;
   font-size: var(--font-size-xs);
   color: var(--color-accent);
   margin-top: var(--spacing-xs);
+}
+
+input:user-invalid + .input-error,
+textarea:user-invalid + .input-error {
+  display: block;
 }
 
 .char-counter {

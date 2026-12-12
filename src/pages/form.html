@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!--security-->
 
-    <title>Contatta Desh_Art | Fabio Lione - Illustratore Digitale & Concept Artist</title>
+    <title>Contatta Desh_Art | Commissioni e collaborazioni</title>
 
     <meta
       name="description"
-      content="Contatta Fabio Lione (Desh_Art) per commissioni, collaborazioni o informazioni."
+      content="Contatta Fabio Lione (Desh_Art) per commissioni di illustrazione, collaborazioni o informazioni. Compila il modulo e scrivi subito."
     />
     <meta name="author" content="Fabio Lione (Desh_Art)" />
     <meta
@@ -30,7 +30,7 @@
     <meta property="og:title" content="Contatta Desh_Art | Fabio Lione" />
     <meta
       property="og:description"
-      content="Contatta Fabio Lione (Desh_Art) per commissioni, collaborazioni o informazioni."
+      content="Contatta Fabio Lione (Desh_Art) per commissioni di illustrazione, collaborazioni o informazioni. Compila il modulo e scrivi subito."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://deshart.it/form.html" />
@@ -43,7 +43,7 @@
     <meta name="twitter:title" content="Contatta Desh_Art | Fabio Lione" />
     <meta
       name="twitter:description"
-      content="Contatta Fabio Lione (Desh_Art) per commissioni, collaborazioni o informazioni."
+      content="Contatta Fabio Lione (Desh_Art) per commissioni di illustrazione, collaborazioni o informazioni. Compila il modulo e scrivi subito."
     />
     <meta name="twitter:image" content="/assets/pfpic.jpg" />
     <meta name="twitter:site" content="@desh_art_" />
@@ -74,8 +74,39 @@
   </head>
 
   <body>
+    <!-- HEADER -->
+    <header id="site-header">
+      <nav aria-label="Navigazione principale">
+        <button
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-label="Attiva/disattiva menu"
+          aria-expanded="false"
+        >
+          <i class="icon list"></i>
+        </button>
+        <ul id="primary-menu" class="reset" hidden>
+          <li>
+            <a href="/"> <i class="icon house"></i><span>Home</span> </a>
+          </li>
+          <li>
+            <a href="/portfolio.html"><i class="icon collection"></i><span>Portfolio</span></a>
+          </li>
+          <li>
+            <a href="/commissioni.html"><i class="icon cash-stack"></i><span>Commissioni</span></a>
+          </li>
+          <li>
+            <a href="/form.html" aria-current="page"
+              ><i class="icon envelope"></i><span>Contatti</span></a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
     <main>
       <section aria-labelledby="contact-heading" class="max-width">
+        <a href="/" class="btn">&larr; Torna alla home</a>
         <h1 id="contact-heading">Contatta Desh_Art</h1>
         <p>
           Usa questo modulo per richiedere una commissione, proporre una collaborazione o fare
@@ -83,6 +114,8 @@
         </p>
 
         <form id="contact-form" method="post" action="#" aria-label="Modulo di Contatto">
+          <p>I campi contrassegnati con * sono obbligatori.</p>
+
           <fieldset>
             <legend>Informazioni Personali</legend>
 
@@ -96,10 +129,10 @@
                 autocomplete="name"
                 minlength="2"
                 maxlength="70"
-                pattern="^[a-zA-ZÀ-ÿ\s.'-]+$"
-                title="Utilizza solo lettere"
                 placeholder="Il tuo nome completo"
+                data-error="name-error"
               />
+              <div id="name-error" class="input-error"></div>
             </div>
 
             <div>
@@ -110,8 +143,12 @@
                 name="email"
                 required
                 autocomplete="email"
+                autocapitalize="none"
+                spellcheck="false"
                 placeholder="tu@esempio.com"
+                data-error="email-error"
               />
+              <div id="email-error" class="input-error"></div>
             </div>
           </fieldset>
 
@@ -127,7 +164,10 @@
                 minlength="10"
                 maxlength="5000"
                 placeholder="Descrivi la tua richiesta..."
+                data-error="message-error"
               ></textarea>
+              <div id="message-error" class="input-error"></div>
+              <div class="char-counter" aria-hidden="true"></div>
             </div>
           </fieldset>
 
@@ -136,18 +176,80 @@
             <input type="text" id="bot-field" name="bot-field" tabindex="-1" autocomplete="off" />
           </div>
 
-          <button type="submit" id="submit-btn">Invia Messaggio</button>
+          <button type="submit" id="submit-btn" class="btn btn-primary">Invia Messaggio</button>
 
           <div id="form-status" aria-live="polite"></div>
         </form>
         <div id="form-success" hidden>
-          <h2>Messaggio Inviato</h2>
+          <h2 tabindex="-1">Messaggio Inviato</h2>
           <p>Grazie per averci contattato. Fabio ti risponderà al più presto.</p>
 
           <a href="/" class="btn btn-cta"> Torna al portfolio </a>
         </div>
       </section>
     </main>
+    <footer>
+      <div class="footer-grid max-width">
+        <nav aria-label="Navigazione a piè di pagina">
+          <h2>Pagine</h2>
+          <ul class="reset">
+            <li>
+              <a href="/"><i class="icon house" aria-hidden="true"></i>Home</a>
+            </li>
+            <li>
+              <a href="/portfolio.html"
+                ><i class="icon collection" aria-hidden="true"></i>Portfolio</a
+              >
+            </li>
+            <li>
+              <a href="/commissioni.html"
+                ><i class="icon cash-stack" aria-hidden="true"></i>Commissioni</a
+              >
+            </li>
+            <li>
+              <a href="/form.html" aria-current="page"
+                ><i class="icon envelope" aria-hidden="true"></i>Contatti</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Seguimi</h2>
+          <ul class="reset">
+            <li>
+              <a
+                href="https://www.artstation.com/desh_artist"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="icon palette" aria-hidden="true"></i>ArtStation</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/desh_art_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><i class="icon instagram" aria-hidden="true"></i>Instagram</a
+              >
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@desh_art" target="_blank" rel="noopener noreferrer"
+                ><i class="icon tiktok" aria-hidden="true"></i>TikTok</a
+              >
+            </li>
+            <li>
+              <a href="https://store.deshart.it" target="_blank" rel="noopener noreferrer"
+                ><i class="icon bag" aria-hidden="true"></i>Negozio Digitale</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-copy">
+        <i class="icon c-circle" aria-hidden="true"></i> 2026 Desh_Art — Fabio Lione
+      </p>
+    </footer>
+
     <script type="module" src="/script.js"></script>
   </body>
 </html>

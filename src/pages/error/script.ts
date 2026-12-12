@@ -42,10 +42,8 @@ const DEFAULT_CODE = '404';
 (() => {
   'use strict';
 
-  // O(1) parsing veloce del parametro "code" dal query string senza instanziare URL intero
-  const search = window.location.search;
-  const match = search.match(/[?&]code=([^&]*)/);
-  const rawCode = match ? match[1] : null;
+  // Parametro "code" dal query string
+  const rawCode = new URLSearchParams(window.location.search).get('code');
 
   // Risoluzione rapida del codice
   let activeCode = DEFAULT_CODE;
@@ -63,7 +61,6 @@ const DEFAULT_CODE = '404';
 
   // 3. Batching delle interrogazioni DOM in un'unica operazione
   const codeElement = document.getElementById('code-text');
-  const codeWrapper = document.getElementById('error-code');
   const headingElement = document.getElementById('heading');
   const descriptionElement = document.getElementById('description');
 
@@ -71,7 +68,6 @@ const DEFAULT_CODE = '404';
   if (codeElement) codeElement.textContent = activeCode;
   if (headingElement) headingElement.textContent = errorData.title;
   if (descriptionElement) descriptionElement.textContent = errorData.description;
-  if (codeWrapper) codeWrapper.setAttribute('aria-label', `Errore ${activeCode}`);
 
   // Impostazione del titolo documento senza dover fare il refind dell'elemento <title>
   document.title = `${activeCode} - ${errorData.title}`;
