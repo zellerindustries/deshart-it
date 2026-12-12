@@ -1,90 +1,157 @@
 /* ==========================================
-   BUTTON BASE
+   BUTTONS
+   Base + three roles: .btn-primary (filled), .btn-border (secondary),
+   plain .btn (tertiary). Used by <a> and <button>.
+   States: rest, hover, focus-visible, active, loading, disabled.
 ========================================== */
 
 .btn {
+  /* Per-variant colours, set below; the base only reads them */
+  --btn-bg: transparent;
+  --btn-fg: var(--color-text);
+  --btn-border: transparent;
+  --btn-bg-hover: color-mix(in srgb, var(--color-text) 8%, transparent);
+  --btn-bg-active: color-mix(in srgb, var(--color-text) 14%, transparent);
+
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-sm);
 
-  padding: var(--spacing-md);
+  /* Every variant has the same 2px border and min-height, so sizes match */
+  min-height: max(2.75rem, 44px);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: 2px solid var(--btn-border);
   border-radius: var(--radius-md);
 
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
   line-height: 1;
-  white-space: nowrap;
-
-  cursor: pointer;
+  text-align: center;
   text-decoration: none;
+  text-wrap: balance;
 
-  border: 2px solid transparent;
-  background: transparent;
-  color: var(--color-accent);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  cursor: pointer;
 
   transition:
-    background var(--transition-speed) var(--transition-ease),
-    color var(--transition-speed) var(--transition-ease),
-    border-color var(--transition-speed) var(--transition-ease),
-    box-shadow var(--transition-speed) var(--transition-ease),
-    transform 0.15s ease;
+    background-color var(--transition-hover),
+    border-color var(--transition-hover),
+    color var(--transition-hover),
+    box-shadow var(--transition-hover);
+}
+
+.btn .icon {
+  flex: none;
+  font-size: 1.25em;
+  line-height: 1;
+}
+
+/* ---------- Variants ---------- */
+
+.btn-primary {
+  --btn-bg: var(--color-accent);
+  --btn-fg: var(--color-selection-text);
+  --btn-border: var(--color-accent);
+  --btn-bg-hover: var(--color-accent-hover);
+  --btn-bg-active: var(--color-accent-dark);
+}
+
+.btn-border {
+  --btn-border: var(--color-accent);
+  --btn-bg-hover: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  --btn-bg-active: color-mix(in srgb, var(--color-accent) 32%, transparent);
+}
+
+/* Optional case modifier for short labels */
+.btn-cta {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- States ---------- */
+
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--btn-bg-hover);
+    border-color: var(--btn-bg-hover);
+  }
+
+  .btn-border:hover {
+    border-color: var(--color-accent);
+  }
+
+  .btn-primary:hover {
+    box-shadow: var(--shadow-sm);
+  }
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 
 .btn:active {
-  transform: scale(0.97);
+  background: var(--btn-bg-active);
+  border-color: var(--btn-bg-active);
+  box-shadow: none;
 }
 
-/* ==========================================
-   BORDER BUTTON
-========================================== */
-
-.btn-border {
+.btn-border:active {
   border-color: var(--color-accent);
-  background: var(--color-bg-alt);
-  color: var(--color-accent);
 }
 
-.btn-border:hover,
-.btn-border:focus-visible {
-  background: var(--color-accent);
-  color: var(--color-bg);
-  box-shadow: var(--shadow-md);
+/* Loading: set aria-busy="true" (or .loading); the click is blocked */
+.btn[aria-busy='true'],
+.btn.loading {
+  position: relative;
+  pointer-events: none;
+  color: transparent;
 }
 
-/* ==========================================
-   PRIMARY BUTTON
-========================================== */
-
-.btn-primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-bg-alt);
+.btn[aria-busy='true']::after,
+.btn.loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid var(--color-text-muted);
+  border-top-color: var(--color-text);
+  border-radius: 50%;
 }
 
-.btn-primary:hover,
-.btn-primary:focus-visible {
-  background: var(--color-bg-alt);
-  color: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  box-shadow: var(--shadow-md);
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn[aria-busy='true']::after,
+  .btn.loading::after {
+    animation: btn-spin 0.8s linear infinite;
+  }
 }
 
-.btn-cta {
-  text-transform: uppercase;
-  letter-spacing: 3px;
+/* Disabled: aria-disabled keeps the link focusable; the script blocks the action */
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  --btn-bg: var(--color-surface);
+  --btn-fg: var(--color-text-muted);
+  --btn-border: var(--color-surface);
+
+  background: var(--btn-bg);
+  border-color: var(--btn-border);
+  color: var(--btn-fg);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
 }
 
-.btn .icon {
-  font-size: var(--font-size-xl);
-}
-
-.btn span {
-  font-size: var(--font-size-base);
-  padding: var(--spacing-md);
-  flex-grow: 1;
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

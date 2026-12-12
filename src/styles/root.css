@@ -10,6 +10,7 @@
   --color-primary-hover: var(--color-accent-hover);
   --color-accent: #d7263d;
   --color-accent-hover: #b21f32;
+  --color-accent-text: #f0586b;
   --color-border: rgba(255, 255, 255, 0.08);
   --color-overlay: rgba(2, 24, 43, 0.65);
   --color-success: #2e7d32;

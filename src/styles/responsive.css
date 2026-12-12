@@ -9,6 +9,13 @@
   }
 }
 
+/* ==== ABOVE TABLET (769px+): footer always in three columns ==== */
+@media (min-width: 769px) {
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 20rem));
+  }
+}
+
 /* ==== TABLET / MOBILE (768px) ==== */
 @media (max-width: 768px) {
   /* Navigation */
